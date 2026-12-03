@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getJavascriptNews, getNoticiaBySlug } from '../../../lib/mediastack'
+import { getJavascriptNews, getNoticiaBySlug } from '../../../lib/noticias'
 import ArticleTools from '../../components/ArticleTools'
 import NewsCard from '../../components/NewsCard'
 import SplitText from '../../components/SplitText'
 
-export const revalidate = 3600
+export const revalidate = 900
 
 type PageProps = {
   params: { slug: string }
@@ -196,7 +196,7 @@ export default async function NoticiaDetalle({ params }: PageProps) {
               data-r
               className="max-w-prose text-base font-light leading-relaxed text-js-muted"
             >
-              Mediastack proporciona el resumen de la nota. Para el contenido
+              Currents proporciona un resumen corto de la nota. Para el contenido
               completo, visita la fuente original.
             </p>
           </div>

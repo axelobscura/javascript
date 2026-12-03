@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { getJavascriptNews } from '../../lib/mediastack'
+import { getJavascriptNews } from '../../lib/noticias'
 
-// Server component: headlines come from the same cached Mediastack request
+// Server component: headlines come from the same cached Currents request
 // the news pages use, so this adds no extra API calls.
 export default async function Ticker() {
   const { noticias } = await getJavascriptNews()

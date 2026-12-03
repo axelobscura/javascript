@@ -72,8 +72,8 @@ export default function FooterInterno() {
               Fuente
             </h5>
             <p className="mt-4 text-sm font-light leading-relaxed text-js-muted">
-              Noticias curadas con la API de Mediastack. Se actualizan cada
-              hora.
+              Noticias de la API de Currents, con enlace a cada fuente original.
+              Se actualizan cada 15 minutos.
             </p>
           </div>
         </div>

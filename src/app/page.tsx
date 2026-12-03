@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getJavascriptNews } from '../lib/mediastack'
+import { getJavascriptNews } from '../lib/noticias'
 import NewsCard from './components/NewsCard'
 import SiteShell from './components/SiteShell'
 import SplitText from './components/SplitText'
 
-export const revalidate = 3600
+export const revalidate = 900
 
 // Long headlines get a smaller size so the hero always fits one screen.
 function headlineSize(text: string) {

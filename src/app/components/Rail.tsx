@@ -166,7 +166,7 @@ export default function Rail({
             Ir a contacto <span aria-hidden>→</span>
           </Link>
           <p className="mt-4 text-[10px] text-[#a3a39b]">
-            Noticias vía Mediastack, actualizadas cada hora.
+            Noticias vía Currents, actualizadas cada 15 minutos.
           </p>
         </div>
       </aside>

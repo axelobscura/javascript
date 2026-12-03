@@ -1,4 +1,4 @@
-import { getJavascriptNews } from '../../lib/mediastack'
+import { getJavascriptNews } from '../../lib/noticias'
 import { proyectos } from '../../data/proyectos'
 import FooterInterno from './FooterInterno'
 import NewsBand from './NewsBand'

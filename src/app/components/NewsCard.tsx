@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
-import type { Noticia } from '../../lib/mediastack'
+import type { Noticia } from '../../lib/noticias'
 
 type Props = {
   noticia: Noticia

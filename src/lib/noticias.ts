@@ -1,28 +1,25 @@
-export type MediastackArticle = {
-  author: string | null
+// News feed from the Currents API (free tier: 250 requests/day, attribution and
+// a link to the original article are required). Currents forbids keeping
+// permanent copies of article content, so nothing is stored: results live only
+// in Next's fetch cache, refreshed every 15 minutes and on the Hostinger cron.
+
+export type CurrentsArticle = {
+  id: string
   title: string
   description: string | null
   url: string
-  source: string
+  author: string | null
   image: string | null
-  category: string
   language: string
-  country: string
-  published_at: string
+  category: string[]
+  published: string
 }
 
-type MediastackResponse = {
-  pagination?: {
-    limit: number
-    offset: number
-    count: number
-    total: number
-  }
-  data?: MediastackArticle[]
-  error?: {
-    code: string
-    message: string
-  }
+type CurrentsResponse = {
+  status?: string
+  news?: CurrentsArticle[]
+  msg?: string
+  message?: string
 }
 
 export type Noticia = {
@@ -41,14 +38,20 @@ export type Noticia = {
   pais: string | null
 }
 
+// Currents' v1 categories (legacy names), translated for the UI.
 const CATEGORIA_ES: Record<string, string> = {
   general: 'General',
   business: 'Negocios',
+  economy_business_finance: 'Negocios',
   entertainment: 'Entretenimiento',
+  arts_culture_entertainment: 'Entretenimiento',
   health: 'Salud',
   science: 'Ciencia',
-  sports: 'Deportes',
   technology: 'Tecnología',
+  science_technology: 'Tecnología',
+  sports: 'Deportes',
+  sport: 'Deportes',
+  education: 'Educación',
 }
 
 const JS_STRONG =
@@ -59,6 +62,8 @@ const NPM_CONTEXT =
 
 const NOISE =
   /\bnational product magazine\b|\bmid-year awards\b|\bclassic (song|fight) of the day\b|\bmovie trailer\b/i
+
+const REVALIDATE_SECONDS = 900
 
 function decodeEntities(text: string) {
   return text
@@ -104,7 +109,16 @@ function slugify(title: string, url: string) {
   return `${base || 'noticia'}-${shortHash(url)}`
 }
 
-function isJsRelevant(article: MediastackArticle) {
+// Currents does not return a source name, so use the publisher's domain.
+function sourceFromUrl(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return 'Fuente original'
+  }
+}
+
+function isJsRelevant(article: CurrentsArticle) {
   const haystack = decodeEntities(
     `${article.title ?? ''} ${article.description ?? ''}`
   )
@@ -112,96 +126,108 @@ function isJsRelevant(article: MediastackArticle) {
   return JS_STRONG.test(haystack) || NPM_CONTEXT.test(haystack)
 }
 
-function toNoticia(article: MediastackArticle, index: number): Noticia {
+function categoriaDe(article: CurrentsArticle) {
+  const first = article.category?.[0] ?? ''
+  return CATEGORIA_ES[first] ?? (first ? first.charAt(0).toUpperCase() + first.slice(1) : 'Noticia')
+}
+
+function toNoticia(article: CurrentsArticle, index: number): Noticia {
   const titulo = decodeEntities(article.title?.trim() || 'Sin título')
+  const fuente = sourceFromUrl(article.url)
   const resumen = decodeEntities(
     article.description?.trim() ||
-      `Fuente: ${article.source}. Abre el enlace para leer la nota completa.`
+      `Fuente: ${fuente}. Abre el enlace para leer la nota completa.`
   )
 
   return {
-    id: `${article.url}-${index}`,
+    id: `${article.id || article.url}-${index}`,
     slug: slugify(titulo, article.url),
-    categoria: CATEGORIA_ES[article.category] ?? article.category ?? 'Noticia',
+    categoria: categoriaDe(article),
     titulo,
     resumen,
-    fecha: formatFecha(article.published_at),
-    fechaIso: article.published_at,
+    fecha: formatFecha(article.published ?? ''),
+    fechaIso: article.published ?? '',
     url: article.url,
-    fuente: article.source,
+    fuente,
     idioma: article.language,
     imagen: article.image || null,
     autor: article.author ? decodeEntities(article.author) : null,
-    pais: article.country || null,
+    pais: null,
   }
 }
 
-function rankArticles(articles: MediastackArticle[]) {
+function rankArticles(articles: CurrentsArticle[]) {
   return [...articles].sort((a, b) => {
     const aEs = a.language === 'es' ? 1 : 0
     const bEs = b.language === 'es' ? 1 : 0
     if (aEs !== bEs) return bEs - aEs
 
     return (
-      new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
+      new Date(b.published ?? 0).getTime() - new Date(a.published ?? 0).getTime()
     )
   })
 }
 
+// Keep only unique URLs; Currents can return the same story more than once.
+function uniqueByUrl(articles: CurrentsArticle[]) {
+  const seen = new Set<string>()
+  return articles.filter((article) => {
+    if (seen.has(article.url)) return false
+    seen.add(article.url)
+    return true
+  })
+}
+
 async function requestNews(keywords: string) {
-  const accessKey = process.env.NEWS_API
-  if (!accessKey) {
+  const apiKey = process.env.CURRENTS_API_KEY
+  if (!apiKey) {
     return {
-      articles: [] as MediastackArticle[],
-      error: 'Falta NEWS_API en .env.local',
+      articles: [] as CurrentsArticle[],
+      error: 'Falta CURRENTS_API_KEY en .env.local',
     }
   }
 
+  // Currents' search returns up to 20 results per request on the free plan.
+  // Language is not filtered: JS news in Spanish is scarce, so Spanish items are
+  // ranked first instead (see rankArticles).
   const search = new URLSearchParams({
-    access_key: accessKey,
     keywords,
-    languages: 'es,en',
-    sort: 'published_desc',
-    limit: '25',
+    page_size: '20',
   })
-
-  // Free Mediastack plans typically require HTTP (not HTTPS).
-  const url = `http://api.mediastack.com/v1/news?${search.toString()}`
+  const url = `https://api.currentsapi.services/v1/search?${search.toString()}`
 
   try {
     const res = await fetch(url, {
-      next: { revalidate: 3600 },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        Accept: 'application/json',
+      },
+      next: { revalidate: REVALIDATE_SECONDS, tags: ['noticias'] },
     })
 
+    const json = (await res.json().catch(() => ({}))) as CurrentsResponse
+
     if (!res.ok) {
+      const detail = json.msg ?? json.message
       return {
-        articles: [] as MediastackArticle[],
+        articles: [] as CurrentsArticle[],
         error:
           res.status === 429
-            ? 'Límite de Mediastack alcanzado. Reintentamos en la próxima hora.'
-            : `Mediastack respondió ${res.status}`,
-      }
-    }
-
-    const json = (await res.json()) as MediastackResponse
-    if (json.error) {
-      const rateLimited = json.error.code === 'rate_limit_reached'
-      return {
-        articles: [] as MediastackArticle[],
-        error: rateLimited
-          ? 'Límite de Mediastack alcanzado. Reintentamos en la próxima hora.'
-          : json.error.message,
+            ? 'Límite diario de Currents alcanzado. Se reintentará en el próximo ciclo.'
+            : res.status === 401
+              ? 'Clave de Currents inválida. Revisa CURRENTS_API_KEY.'
+              : detail ?? `Currents respondió ${res.status}`,
       }
     }
 
     return {
-      articles: (json.data ?? []).filter(isJsRelevant),
+      articles: (json.news ?? []).filter(isJsRelevant),
       error: null as string | null,
     }
   } catch (err) {
     return {
-      articles: [] as MediastackArticle[],
-      error: err instanceof Error ? err.message : 'Error al consultar Mediastack',
+      articles: [] as CurrentsArticle[],
+      error: err instanceof Error ? err.message : 'Error al consultar Currents',
     }
   }
 }
@@ -211,12 +237,10 @@ export async function getJavascriptNews(): Promise<{
   error: string | null
   sourceNote: string | null
 }> {
-  // One request only — free Mediastack plans rate-limit aggressively.
-  // "npm" returns higher-signal JS ecosystem news than broad "javascript" on free tier.
-  // Cached for 1 hour via fetch revalidate + page revalidate.
-  const { articles, error } = await requestNews('npm')
+  // One request per refresh keeps us far under the 250/day free cap.
+  const { articles, error } = await requestNews('javascript')
 
-  const ranked = rankArticles(articles)
+  const ranked = rankArticles(uniqueByUrl(articles))
   const hasEnglish = ranked.some((a) => a.language === 'en')
   const hasSpanish = ranked.some((a) => a.language === 'es')
 

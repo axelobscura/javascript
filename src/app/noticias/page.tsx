@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { getJavascriptNews, type Noticia } from '../../lib/mediastack'
+import { getJavascriptNews, type Noticia } from '../../lib/noticias'
 import NewsCard from '../components/NewsCard'
 import SplitText from '../components/SplitText'
 
-export const revalidate = 3600
+export const revalidate = 900
 
 type PageProps = {
   searchParams?: { q?: string }
@@ -36,7 +36,7 @@ export default async function Noticias({ searchParams }: PageProps) {
           data-r
           className="font-display text-xs uppercase tracking-[0.4em] text-js-yellow"
         >
-          En vivo · Mediastack
+          En vivo · Currents
         </p>
         <h1 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-[0.85] tracking-tight text-js-ink">
           <SplitText text="Noticias JavaScript" />

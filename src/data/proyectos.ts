@@ -18,7 +18,7 @@ export const proyectos: Proyecto[] = [
     year: '2026',
     description:
       'Hub futurista de noticias JS en español: feed en vivo, detalle de artículos y currículum bilingüe con identidad yellow/black.',
-    stack: ['Next.js', 'TypeScript', 'Mediastack', 'Tailwind'],
+    stack: ['Next.js', 'TypeScript', 'Currents API', 'Tailwind'],
     href: '/',
     visual: 'mesh',
   },

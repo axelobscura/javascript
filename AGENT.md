@@ -11,8 +11,11 @@ articles, projects, a CV, and a contact page. Built with Next.js App Router.
 - Fonts (via `next/font/google`): Big Shoulders Display (`font-display`),
   Archivo (`font-body`), Literata (`font-serif`)
 - Icons: `react-icons`
-- News data: Mediastack API (`src/lib/mediastack.ts`), read from `NEWS_API`
-  in `.env.local`. Results are cached for 1 hour (`revalidate = 3600`).
+- News data: Currents API (`src/lib/noticias.ts`), read from
+  `CURRENTS_API_KEY` in `.env.local`. Results are cached for 15 minutes
+  (`revalidate = 900`, fetch tag `noticias`). A Hostinger cron job calls
+  `/api/cron?key=CRON_SECRET` every 15 minutes, which runs `revalidateTag`.
+  Nothing is stored: Currents forbids keeping permanent copies of articles.
 
 ## Commands
 
@@ -48,7 +51,7 @@ npm run lint    # ESLint (next/core-web-vitals)
     news cards, animated headline words, article font/copy tools, and the
     scroll-reveal observer for `[data-r]` elements.
 - `src/data/`: static content for projects (`proyectos.ts`) and CV (`resume.ts`).
-- `src/lib/mediastack.ts`: fetches, filters (JS-related only), and normalizes
+- `src/lib/noticias.ts`: fetches, filters (JS-related only), and normalizes
   news. Exposes `getJavascriptNews` and `getNoticiaBySlug`.
 
 ## Design system
