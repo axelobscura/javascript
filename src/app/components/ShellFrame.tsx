@@ -32,7 +32,7 @@ function VerticalTape() {
   )
 
   return (
-    <div className="vtape hidden lg:block" aria-hidden>
+    <div className="vtape hidden place-items-center lg:grid" aria-hidden>
       <div className="vtape-in">
         {half}
         {half}
