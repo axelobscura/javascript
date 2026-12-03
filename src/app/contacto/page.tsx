@@ -69,17 +69,8 @@ const faqs = [
 export default function Contacto() {
   return (
     <main className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-js-yellow/12 blur-[100px] animate-pulse-glow"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute right-0 top-40 h-48 w-48 rounded-full bg-js-yellow/8 blur-[80px]"
-        aria-hidden
-      />
-
       <div className="relative">
-        <header className="border-b border-js-yellow/15 pb-12">
+        <header className="border-b border-js-rule pb-12">
           <p className="animate-fade-up font-display text-xs tracking-[0.4em] text-js-yellow uppercase">
             Conecta · JS México
           </p>
@@ -122,7 +113,7 @@ export default function Contacto() {
           </dl>
         </header>
 
-        <div className="grid gap-14 border-b border-js-yellow/15 py-14 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="grid gap-14 border-b border-js-rule py-14 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Form */}
           <section>
             <p className="font-display text-[10px] tracking-[0.35em] text-js-yellow uppercase">
@@ -237,7 +228,7 @@ export default function Contacto() {
               <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-js-ink">
                 Así llegan las propuestas
               </h2>
-              <ul className="mt-6 divide-y divide-js-yellow/10">
+              <ul className="mt-6 divide-y divide-js-rule">
                 {ejemplos.map((item) => (
                   <li key={item.titulo} className="py-5 first:pt-0">
                     <div className="flex flex-wrap items-center gap-3">
@@ -286,7 +277,7 @@ export default function Contacto() {
           <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-js-ink sm:text-3xl">
             Preguntas frecuentes
           </h2>
-          <ul className="mt-10 divide-y divide-js-yellow/10">
+          <ul className="mt-10 divide-y divide-js-rule">
             {faqs.map((item) => (
               <li key={item.q} className="grid gap-3 py-6 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
                 <p className="font-display text-sm font-semibold text-js-ink sm:text-base">

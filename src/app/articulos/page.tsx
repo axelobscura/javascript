@@ -11,7 +11,7 @@ export default function Articulos() {
         Tutoriales profundos, patrones de arquitectura y recorridos del
         ecosistema — todo en español.
       </p>
-      <div className="mt-16 border-t border-js-yellow/15 pt-10">
+      <div className="mt-16 border-t border-js-rule pt-10">
         <p className="font-display text-sm tracking-[0.2em] text-js-muted uppercase">
           Próximamente
         </p>

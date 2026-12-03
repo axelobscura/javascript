@@ -1,17 +1,25 @@
 import './globals.css'
-import { Orbitron, Exo_2 } from 'next/font/google'
+import { Archivo, Big_Shoulders_Display, Literata } from 'next/font/google'
 import GoogleAnalytics from './components/GoogleAnalytics'
+import RevealOnScroll from './components/RevealOnScroll'
 
-const orbitron = Orbitron({
+const bigShoulders = Big_Shoulders_Display({
   subsets: ['latin'],
-  weight: ['500', '700', '800'],
+  weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-display',
 })
 
-const exo = Exo_2({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
   variable: '--font-body',
+})
+
+const literata = Literata({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
 })
 
 export const metadata = {
@@ -23,15 +31,27 @@ export const metadata = {
   },
 }
 
+// Runs before first paint: applies the saved theme (default: light) and marks
+// the document as JS-enabled so scroll-reveal content stays visible without JS.
+const themeInit = `(function(){try{var t=localStorage.getItem('jsm-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}document.documentElement.classList.add('js');})();`
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <html lang="es">
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${bigShoulders.variable} ${archivo.variable} ${literata.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <GoogleAnalytics />
-      <body className={`${orbitron.variable} ${exo.variable} font-body antialiased`}>
+      <body className="font-body antialiased">
+        <RevealOnScroll />
         {children}
       </body>
     </html>

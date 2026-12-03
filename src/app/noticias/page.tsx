@@ -1,26 +1,50 @@
 import Link from 'next/link'
-import { getJavascriptNews } from '../../lib/mediastack'
+import { getJavascriptNews, type Noticia } from '../../lib/mediastack'
+import NewsCard from '../components/NewsCard'
+import SplitText from '../components/SplitText'
 
 export const revalidate = 3600
 
-export default async function Noticias() {
+type PageProps = {
+  searchParams?: { q?: string }
+}
+
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+}
+
+function matches(noticia: Noticia, query: string) {
+  const haystack = normalize(
+    `${noticia.titulo} ${noticia.resumen} ${noticia.fuente} ${noticia.categoria}`
+  )
+  return haystack.includes(normalize(query))
+}
+
+export default async function Noticias({ searchParams }: PageProps) {
   const { noticias, error, sourceNote } = await getJavascriptNews()
+  const q = (searchParams?.q ?? '').trim()
+  const visibles = q ? noticias.filter((n) => matches(n, q)) : noticias
+  const [destacada, ...resto] = visibles
 
   return (
-    <main className="relative mx-auto min-h-[70vh] max-w-6xl px-5 py-12 md:px-8 md:py-16">
-      <div
-        className="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-js-yellow/10 blur-[80px]"
-        aria-hidden
-      />
-
-      <div className="relative">
-        <p className="font-display text-xs tracking-[0.4em] text-js-yellow uppercase">
+    <main className="mx-auto max-w-6xl px-5 pb-16 pt-10 md:px-8 md:pt-14">
+      <header className="border-b border-js-rule pb-10">
+        <p
+          data-r
+          className="font-display text-xs uppercase tracking-[0.4em] text-js-yellow"
+        >
           En vivo · Mediastack
         </p>
-        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-gradient-js sm:text-5xl">
-          Noticias JavaScript
+        <h1 className="mt-4 font-display text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-[0.85] tracking-tight text-js-ink">
+          <SplitText text="Noticias JavaScript" />
         </h1>
-        <p className="mt-4 max-w-2xl text-base font-light text-js-muted">
+        <p
+          data-r
+          className="mt-6 max-w-2xl text-base font-light leading-relaxed text-js-muted sm:text-lg"
+        >
           Lo último del ecosistema JS, curado en español para desarrolladores en
           México y Latinoamérica.
         </p>
@@ -28,66 +52,83 @@ export default async function Noticias() {
           <p className="mt-3 text-sm font-light text-js-muted/80">{sourceNote}</p>
         ) : null}
 
-        {error ? (
-          <div className="mt-12 border border-js-yellow/30 bg-js-yellow/5 px-5 py-6">
-            <p className="font-display text-xs tracking-[0.25em] text-js-yellow uppercase">
-              No se pudieron cargar las noticias
-            </p>
-            <p className="mt-2 text-sm font-light text-js-muted">{error}</p>
-          </div>
-        ) : null}
+        <form
+          action="/noticias"
+          method="get"
+          role="search"
+          data-r
+          className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row"
+        >
+          <label htmlFor="buscar-noticias" className="sr-only">
+            Buscar noticias
+          </label>
+          <input
+            id="buscar-noticias"
+            name="q"
+            type="search"
+            defaultValue={q}
+            placeholder="Buscar por tema, framework o fuente"
+            className="flex-1 border border-js-rule bg-js-surface px-4 py-3 text-js-ink outline-none transition-colors placeholder:text-js-muted/60 focus:border-js-yellow"
+          />
+          <button
+            type="submit"
+            className="bg-js-yellow px-8 py-3 font-display text-sm font-bold uppercase tracking-widest text-js-black transition-transform hover:scale-[1.02]"
+          >
+            Buscar
+          </button>
+        </form>
 
-        {!error && noticias.length === 0 ? (
-          <div className="mt-12 border border-js-yellow/20 px-5 py-6">
-            <p className="font-display text-sm tracking-[0.2em] text-js-muted uppercase">
-              Sin resultados por ahora
-            </p>
-            <p className="mt-2 text-sm font-light text-js-muted">
-              Vuelve más tarde — la API se actualiza cada hora.
-            </p>
-          </div>
+        {q ? (
+          <p className="mt-4 text-sm text-js-muted">
+            {visibles.length} resultado{visibles.length === 1 ? '' : 's'} para “
+            <span className="text-js-ink">{q}</span>”{' '}
+            <Link
+              href="/noticias"
+              className="ml-2 font-display text-[11px] uppercase tracking-[0.25em] text-js-yellow hover:opacity-80"
+            >
+              Limpiar
+            </Link>
+          </p>
         ) : null}
+      </header>
 
-        {noticias.length > 0 ? (
-          <ul className="mt-12 divide-y divide-js-yellow/10">
-            {noticias.map((item) => (
-              <li key={item.id} className="group py-8 first:pt-0">
-                <article className="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between md:gap-10">
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-2 flex flex-wrap items-center gap-3">
-                      <span className="font-display text-[10px] tracking-[0.3em] text-js-yellow uppercase">
-                        {item.categoria}
-                      </span>
-                      <time
-                        dateTime={item.fechaIso}
-                        className="text-xs text-js-muted"
-                      >
-                        {item.fecha}
-                      </time>
-                      <span className="text-xs text-js-muted/70">
-                        {item.fuente}
-                        {item.idioma === 'en' ? ' · EN' : ''}
-                      </span>
-                    </div>
-                    <h2 className="font-display text-xl font-semibold leading-snug text-js-ink transition-colors duration-300 group-hover:text-js-yellow sm:text-2xl">
-                      <Link href={`/noticias/${item.slug}`}>{item.titulo}</Link>
-                    </h2>
-                    <p className="mt-2 max-w-2xl text-sm font-light leading-relaxed text-js-muted sm:text-base">
-                      {item.resumen}
-                    </p>
-                  </div>
-                  <Link
-                    href={`/noticias/${item.slug}`}
-                    className="shrink-0 font-display text-[10px] tracking-[0.28em] text-js-muted uppercase transition-colors hover:text-js-yellow"
-                  >
-                    Leer más →
-                  </Link>
-                </article>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
+      {error ? (
+        <div className="mt-12 border border-js-yellow/30 bg-js-yellow/5 px-5 py-6">
+          <p className="font-display text-xs uppercase tracking-[0.25em] text-js-yellow">
+            No se pudieron cargar las noticias
+          </p>
+          <p className="mt-2 text-sm font-light text-js-muted">{error}</p>
+        </div>
+      ) : null}
+
+      {!error && visibles.length === 0 ? (
+        <div className="mt-12 border border-js-rule px-5 py-6">
+          <p className="font-display text-sm uppercase tracking-[0.2em] text-js-muted">
+            {q ? 'Sin resultados para esta búsqueda' : 'Sin resultados por ahora'}
+          </p>
+          <p className="mt-2 text-sm font-light text-js-muted">
+            {q
+              ? 'Prueba con otro término o limpia la búsqueda.'
+              : 'Vuelve más tarde — la API se actualiza cada hora.'}
+          </p>
+        </div>
+      ) : null}
+
+      {destacada ? (
+        <section className="border-b border-js-rule py-12">
+          <NewsCard noticia={destacada} featured />
+        </section>
+      ) : null}
+
+      {resto.length > 0 ? (
+        <ul className="grid gap-x-8 gap-y-14 pt-12 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((item, i) => (
+            <li key={item.id}>
+              <NewsCard noticia={item} index={i} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </main>
   )
 }

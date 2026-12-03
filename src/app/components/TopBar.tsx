@@ -1,71 +1,69 @@
-"use client"
-import Link from "next/link"
-import Image from "next/image"
-import { usePathname } from "next/navigation"
+'use client'
 
-const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/noticias", label: "Noticias" },
-  { href: "/articulos", label: "Artículos" },
-  { href: "/proyectos", label: "Proyectos" },
-  { href: "/cv", label: "CV" },
-  { href: "/contacto", label: "Contacto" },
-]
+import Link from 'next/link'
+import { BsList, BsSearch } from 'react-icons/bs'
+import ThemeToggle from './ThemeToggle'
 
-export default function TopBar() {
-  const pathname = usePathname()
+const iconButton =
+  'grid h-[var(--topbar-h)] w-10 shrink-0 place-items-center text-[#f3f3ee] transition-colors duration-300 hover:text-[rgb(var(--c-accent))]'
 
+// Black bar pinned to the top of the page column: breaking ticker on the left,
+// utilities on the right. On mobile it also holds the menu button.
+export default function TopBar({
+  ticker,
+  menuOpen,
+  onMenu,
+  onSearch,
+}: {
+  ticker: React.ReactNode
+  menuOpen: boolean
+  onMenu: () => void
+  onSearch: () => void
+}) {
   return (
-    <header className="sticky top-0 z-50 border-b border-js-yellow/15 bg-js-void/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center gap-3"
-          aria-label="JavaScript México — Inicio"
-        >
-          <span className="overflow-hidden rounded-md border border-js-yellow/50 bg-js-yellow shadow-[0_0_20px_rgba(247,223,30,0.25)] transition-shadow duration-300 group-hover:shadow-[0_0_28px_rgba(247,223,30,0.45)]">
-            <Image
-              src="/javascript-logo.svg"
-              alt=""
-              width={40}
-              height={40}
-              className="block h-10 w-10"
-            />
-          </span>
-          <span className="hidden font-display text-sm font-bold tracking-[0.2em] text-js-yellow uppercase sm:inline">
-            JS México
-          </span>
-        </Link>
+    <header className="sticky top-0 z-40 flex h-[var(--topbar-h)] items-stretch bg-[#0d0d0d] text-[#f3f3ee]">
+      <button
+        type="button"
+        onClick={onMenu}
+        aria-label="Abrir menú"
+        aria-expanded={menuOpen}
+        aria-controls="rail"
+        className="grid w-11 shrink-0 place-items-center bg-js-yellow text-xl text-js-black lg:hidden"
+      >
+        <BsList />
+      </button>
 
-        <nav
-          aria-label="Secciones"
-          className="flex flex-wrap items-center justify-end gap-1 sm:gap-2"
+      {ticker}
+
+      <div className="flex shrink-0 items-center gap-1 pl-3 pr-3 md:gap-4 md:pr-0">
+        <button
+          type="button"
+          onClick={onSearch}
+          aria-label="Buscar"
+          className={iconButton}
         >
-          {links.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href)
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-2.5 py-1.5 font-display text-[10px] tracking-[0.22em] uppercase transition-colors duration-300 sm:px-3 sm:text-[11px] ${
-                  active
-                    ? "text-js-yellow"
-                    : "text-js-muted hover:text-js-ink"
-                }`}
-              >
-                {link.label}
-              </Link>
-            )
-          })}
-        </nav>
+          <BsSearch />
+        </button>
+        <ThemeToggle className={iconButton} />
+        <Link
+          href="/blog"
+          className="hidden text-xs font-semibold transition-colors hover:text-[rgb(var(--c-accent))] xl:block"
+        >
+          Blog
+        </Link>
+        <Link
+          href="/proyectos"
+          className="hidden text-xs font-semibold transition-colors hover:text-[rgb(var(--c-accent))] md:block"
+        >
+          Proyectos
+        </Link>
+        <Link
+          href="/contacto"
+          className="hidden h-full items-center bg-js-yellow px-5 font-display text-sm font-extrabold uppercase tracking-[0.14em] text-js-black transition-opacity hover:opacity-90 md:flex"
+        >
+          Escríbenos
+        </Link>
       </div>
-      <div
-        className="h-px w-full bg-gradient-to-r from-transparent via-js-yellow/60 to-transparent"
-        aria-hidden
-      />
     </header>
   )
 }

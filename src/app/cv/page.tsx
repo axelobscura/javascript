@@ -14,13 +14,8 @@ export default function CV({ searchParams }: PageProps) {
 
   return (
     <main className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-      <div
-        className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-js-yellow/10 blur-[90px]"
-        aria-hidden
-      />
-
       <div className="relative">
-        <header className="border-b border-js-yellow/15 pb-12">
+        <header className="border-b border-js-rule pb-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="font-display text-xs tracking-[0.4em] text-js-yellow uppercase">
               {ui.eyebrow}
@@ -70,7 +65,7 @@ export default function CV({ searchParams }: PageProps) {
           </ul>
         </header>
 
-        <section className="border-b border-js-yellow/15 py-12">
+        <section className="border-b border-js-rule py-12">
           <p className="font-display text-xs tracking-[0.35em] text-js-yellow uppercase">
             {ui.stackEyebrow}
           </p>
@@ -92,7 +87,7 @@ export default function CV({ searchParams }: PageProps) {
         </section>
 
         {SHOW_EXPERIENCE ? (
-          <section className="border-b border-js-yellow/15 py-12">
+          <section className="border-b border-js-rule py-12">
             <p className="font-display text-xs tracking-[0.35em] text-js-yellow uppercase">
               {ui.experienceEyebrow}
             </p>
@@ -104,7 +99,7 @@ export default function CV({ searchParams }: PageProps) {
               {resume.experience.map((job) => (
                 <li
                   key={`${job.company}-${job.period}`}
-                  className="border-t border-js-yellow/10 py-10 first:border-t-0 first:pt-0"
+                  className="border-t border-js-rule py-10 first:border-t-0 first:pt-0"
                 >
                   <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-8">
                     <div>
@@ -144,7 +139,7 @@ export default function CV({ searchParams }: PageProps) {
           </section>
         ) : null}
 
-        <section className="grid gap-12 border-b border-js-yellow/15 py-12 lg:grid-cols-2">
+        <section className="grid gap-12 border-b border-js-rule py-12 lg:grid-cols-2">
           <div>
             <p className="font-display text-xs tracking-[0.35em] text-js-yellow uppercase">
               {ui.educationEyebrow}
@@ -180,7 +175,7 @@ export default function CV({ searchParams }: PageProps) {
               {resume.languages.map((item) => (
                 <li
                   key={item.name}
-                  className="flex items-baseline justify-between gap-4 border-b border-js-yellow/10 pb-3"
+                  className="flex items-baseline justify-between gap-4 border-b border-js-rule pb-3"
                 >
                   <span className="font-display text-sm tracking-[0.15em] text-js-ink uppercase">
                     {item.name}

@@ -1,25 +1,111 @@
-import Link from "next/link"
+import Link from 'next/link'
+
+const linkClass =
+  'transition-colors duration-300 hover:text-js-yellow'
+
+const secciones = [
+  { href: '/noticias', label: 'Noticias' },
+  { href: '/articulos', label: 'Artículos' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/blog', label: 'Blog' },
+]
+
+const sitio = [
+  { href: '/', label: 'Inicio' },
+  { href: '/cv', label: 'CV' },
+  { href: '/contacto', label: 'Contacto' },
+]
 
 export default function FooterInterno() {
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="mt-auto border-t border-js-yellow/15 bg-js-void">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-center md:flex-row md:px-8 md:text-left">
-        <p className="font-display text-[10px] tracking-[0.3em] text-js-muted uppercase">
-          JavaScript México · Noticias en español
+    <footer className="relative border-t border-js-rule bg-js-void">
+      <div className="mx-auto max-w-6xl px-5 pt-14 md:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h5 className="font-display text-[11px] uppercase tracking-[0.3em] text-js-yellow">
+              Secciones
+            </h5>
+            <ul className="mt-4 space-y-2 text-sm text-js-muted">
+              {secciones.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-display text-[11px] uppercase tracking-[0.3em] text-js-yellow">
+              Sitio
+            </h5>
+            <ul className="mt-4 space-y-2 text-sm text-js-muted">
+              {sitio.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={linkClass}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-display text-[11px] uppercase tracking-[0.3em] text-js-yellow">
+              Contacto
+            </h5>
+            <ul className="mt-4 space-y-2 text-sm text-js-muted">
+              <li>
+                <a href="mailto:axosar@gmail.com" className={linkClass}>
+                  axosar@gmail.com
+                </a>
+              </li>
+              <li>Ciudad de México, MX</li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-display text-[11px] uppercase tracking-[0.3em] text-js-yellow">
+              Fuente
+            </h5>
+            <p className="mt-4 text-sm font-light leading-relaxed text-js-muted">
+              Noticias curadas con la API de Mediastack. Se actualizan cada
+              hora.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 border border-js-rule p-5 text-sm text-js-muted">
+          <b className="mr-3 font-display text-[11px] uppercase tracking-[0.3em] text-js-ink">
+            Correcciones
+          </b>
+          Si detectas un error en una nota, escríbenos desde la página de
+          contacto y lo corregimos.
+        </div>
+
+        <p
+          aria-hidden
+          className="mt-14 select-none overflow-hidden text-center font-display text-[clamp(4rem,20vw,16rem)] font-black uppercase leading-[0.8] tracking-tight text-js-rule"
+        >
+          JS México
         </p>
-        <div className="flex gap-6">
-          <Link
-            href="/noticias"
-            className="font-display text-[10px] tracking-[0.25em] text-js-muted uppercase transition-colors hover:text-js-yellow"
-          >
-            Noticias
-          </Link>
-          <Link
-            href="/contacto"
-            className="font-display text-[10px] tracking-[0.25em] text-js-muted uppercase transition-colors hover:text-js-yellow"
-          >
-            Contacto
-          </Link>
+
+        <div className="flex flex-col gap-4 pb-8 pt-6 text-xs text-js-muted md:flex-row md:items-center md:justify-between">
+          <span>© {year} JavaScript México. Hecho en CDMX.</span>
+          <nav aria-label="Legal" className="flex gap-5">
+            <Link href="/" className={linkClass}>
+              Inicio
+            </Link>
+            <Link href="/contacto" className={linkClass}>
+              Contacto
+            </Link>
+            <Link href="/cv" className={linkClass}>
+              CV
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

@@ -6,17 +6,8 @@ export default function Proyectos() {
 
   return (
     <main className="relative mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-js-yellow/15 blur-[100px] animate-pulse-glow"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute -right-16 top-1/3 h-56 w-56 rounded-full bg-js-yellow/8 blur-[80px]"
-        aria-hidden
-      />
-
       <div className="relative">
-        <header className="border-b border-js-yellow/15 pb-12">
+        <header className="border-b border-js-rule pb-12">
           <p className="animate-fade-up font-display text-xs tracking-[0.4em] text-js-yellow uppercase">
             Showroom · Web design
           </p>
@@ -30,7 +21,7 @@ export default function Proyectos() {
         </header>
 
         {/* Featured */}
-        <section className="border-b border-js-yellow/15 py-14">
+        <section className="border-b border-js-rule py-14">
           <p className="font-display text-[10px] tracking-[0.35em] text-js-yellow uppercase">
             Featured
           </p>
@@ -70,7 +61,7 @@ export default function Proyectos() {
             {rest.map((project, index) => (
               <li
                 key={project.id}
-                className="group border-t border-js-yellow/10 py-10 last:border-b last:border-js-yellow/10"
+                className="group border-t border-js-rule py-10 last:border-b last:border-js-rule"
               >
                 <article
                   className={`grid gap-8 md:grid-cols-2 md:items-center ${
@@ -102,7 +93,7 @@ export default function Proyectos() {
           </ul>
         </section>
 
-        <section className="border-t border-js-yellow/15 pt-12 pb-4">
+        <section className="border-t border-js-rule pt-12 pb-4">
           <p className="font-display text-xs tracking-[0.35em] text-js-yellow uppercase">
             Colabora
           </p>
@@ -168,12 +159,12 @@ function ProjectVisual({
 }) {
   return (
     <div
-      className={`relative overflow-hidden border border-js-yellow/25 bg-js-void transition-all duration-500 group-hover:border-js-yellow/50 group-hover:shadow-[0_0_40px_rgba(247,223,30,0.12)] ${
+      className={`relative overflow-hidden border border-js-yellow/25 bg-js-void transition-all duration-500 group-hover:border-js-yellow/50 group-hover:shadow-[0_0_40px_rgba(255,216,0,0.12)] ${
         featured ? 'min-h-[280px] sm:min-h-[340px]' : 'min-h-[220px] sm:min-h-[260px]'
       }`}
     >
       {/* Browser chrome */}
-      <div className="flex items-center gap-2 border-b border-js-yellow/15 bg-js-surface/80 px-4 py-2.5">
+      <div className="flex items-center gap-2 border-b border-js-rule bg-js-surface/80 px-4 py-2.5">
         <span className="h-2 w-2 rounded-full bg-js-yellow/80" />
         <span className="h-2 w-2 rounded-full bg-js-yellow/40" />
         <span className="h-2 w-2 rounded-full bg-js-yellow/20" />
@@ -204,8 +195,8 @@ function VisualScene({
     case 'mesh':
       return (
         <div className="relative h-full">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(247,223,30,0.35),transparent_55%),radial-gradient(ellipse_at_80%_70%,rgba(247,223,30,0.12),transparent_50%)]" />
-          <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(247,223,30,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(247,223,30,0.15)_1px,transparent_1px)] [background-size:28px_28px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,216,0,0.35),transparent_55%),radial-gradient(ellipse_at_80%_70%,rgba(255,216,0,0.12),transparent_50%)]" />
+          <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,216,0,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(255,216,0,0.15)_1px,transparent_1px)] [background-size:28px_28px]" />
           <div className="relative z-10 flex h-full flex-col justify-end">
             <p className="font-display text-[10px] tracking-[0.35em] text-js-yellow uppercase">
               Live hub
@@ -242,7 +233,7 @@ function VisualScene({
       return (
         <div className="relative h-full overflow-hidden">
           <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-js-yellow/30 blur-3xl" />
-          <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgba(247,223,30,0.2))]" />
+          <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-[linear-gradient(180deg,transparent,rgba(255,216,0,0.2))]" />
           <div className="relative z-10 pt-2">
             <div className="h-px w-full bg-js-yellow/40" />
             <div className="mt-6 max-w-[14ch] font-display text-2xl font-bold leading-tight text-js-ink sm:text-3xl">
@@ -293,7 +284,7 @@ function VisualScene({
         <div className="relative flex h-full items-center justify-center">
           <div className="absolute h-36 w-36 rounded-full border border-js-yellow/20" />
           <div className="absolute h-24 w-24 rounded-full border border-js-yellow/35 animate-pulse-glow" />
-          <div className="absolute h-12 w-12 rounded-full bg-js-yellow/90 shadow-[0_0_30px_rgba(247,223,30,0.45)]" />
+          <div className="absolute h-12 w-12 rounded-full bg-js-yellow/90 shadow-[0_0_30px_rgba(255,216,0,0.45)]" />
           <div className="absolute -right-2 top-6 border border-js-yellow/40 bg-js-surface px-3 py-2">
             <p className="font-display text-[9px] tracking-[0.2em] text-js-muted uppercase">
               ⌘ K

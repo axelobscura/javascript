@@ -14,11 +14,6 @@ module.exports = {
       xl: '1440px',
     },
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-      },
       spacing: {
         128: '32rem',
         144: '36rem',
@@ -30,23 +25,27 @@ module.exports = {
         display: ['var(--font-display)', 'sans-serif'],
         body: ['var(--font-body)', 'sans-serif'],
         sans: ['var(--font-body)', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       fontWeight: {
         light: '300',
         medium: '500',
         bold: '700',
       },
+      // Colors are CSS variables (RGB triplets) so the light/dark theme can
+      // switch at runtime. The `js-*` names are kept so existing classes work.
       colors: {
         js: {
-          yellow: '#f7df1e',
-          'yellow-dim': '#c4b018',
-          black: '#0a0a0a',
-          void: '#050505',
-          surface: '#121212',
-          ink: '#f5f5f5',
-          muted: '#9a9a9a',
+          yellow: 'rgb(var(--c-accent) / <alpha-value>)',
+          'yellow-dim': 'rgb(var(--c-accent) / <alpha-value>)',
+          black: 'rgb(var(--c-on-accent) / <alpha-value>)',
+          void: 'rgb(var(--c-bg) / <alpha-value>)',
+          surface: 'rgb(var(--c-surface) / <alpha-value>)',
+          ink: 'rgb(var(--c-ink) / <alpha-value>)',
+          muted: 'rgb(var(--c-muted) / <alpha-value>)',
+          rule: 'rgb(var(--c-rule) / <alpha-value>)',
         },
-        yellow: '#f7df1e',
+        yellow: '#FFD800',
         'gray-dark': '#121212',
         gray: '#6e6e6e',
         'gray-light': '#c7c7c7',
