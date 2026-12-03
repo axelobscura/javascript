@@ -31,9 +31,9 @@ export const metadata = {
   },
 }
 
-// Runs before first paint: applies the saved theme (default: light) and marks
+// Runs before first paint: applies the saved theme (default: dark) and marks
 // the document as JS-enabled so scroll-reveal content stays visible without JS.
-const themeInit = `(function(){try{var t=localStorage.getItem('jsm-theme');if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}document.documentElement.classList.add('js');})();`
+const themeInit = `(function(){try{var t=localStorage.getItem('jsm-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}document.documentElement.classList.add('js');})();`
 
 export default function RootLayout({
   children,

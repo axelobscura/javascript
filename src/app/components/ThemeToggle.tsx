@@ -10,23 +10,24 @@ export default function ThemeToggle({
 }: {
   className?: string
 }) {
-  const [dark, setDark] = useState(false)
+  // Dark is the default; the light theme is opt-in via data-theme="light".
+  const [light, setLight] = useState(false)
 
   useEffect(() => {
-    setDark(document.documentElement.getAttribute('data-theme') === 'dark')
+    setLight(document.documentElement.getAttribute('data-theme') === 'light')
   }, [])
 
   function toggle() {
-    const next = !dark
-    setDark(next)
+    const next = !light
+    setLight(next)
     const root = document.documentElement
     if (next) {
-      root.setAttribute('data-theme', 'dark')
+      root.setAttribute('data-theme', 'light')
     } else {
       root.removeAttribute('data-theme')
     }
     try {
-      localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light')
+      localStorage.setItem(STORAGE_KEY, next ? 'light' : 'dark')
     } catch {
       // Storage can be unavailable (private mode); the toggle still works.
     }
@@ -36,11 +37,11 @@ export default function ThemeToggle({
     <button
       type="button"
       onClick={toggle}
-      aria-pressed={dark}
-      aria-label={dark ? 'Activar modo claro' : 'Activar modo oscuro'}
+      aria-pressed={light}
+      aria-label={light ? 'Activar modo oscuro' : 'Activar modo claro'}
       className={className}
     >
-      {dark ? <BsSun /> : <BsMoon />}
+      {light ? <BsMoon /> : <BsSun />}
     </button>
   )
 }

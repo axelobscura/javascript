@@ -41,7 +41,7 @@ npm run lint    # ESLint (next/core-web-vitals)
   - `TopBar.tsx`: sticky black bar with the ticker, search, theme toggle and
     links. `SearchOverlay.tsx` handles search (goes to `/noticias?q=...`).
   - `ThemeToggle.tsx`: light/dark toggle, stored in `localStorage` under
-    `jsm-theme`. Light (paper) is the default, matching the Kiosk reference.
+    `jsm-theme`. Dark is the default; light is opt-in via `data-theme="light"`.
   - `Ticker.tsx`: breaking-news strip (server component, uses the cached feed).
   - `NewsBand.tsx`, `FooterInterno.tsx`: bottom-of-page band and footer.
   - `NewsCard.tsx`, `SplitText.tsx`, `ArticleTools.tsx`, `RevealOnScroll.tsx`:
@@ -57,8 +57,9 @@ The look follows the Kiosk magazine theme. Its colors are CSS variables so
 both themes work with Tailwind opacity modifiers.
 
 - Tokens are defined in `src/app/globals.css` (`--c-bg`, `--c-surface`,
-  `--c-rule`, `--c-ink`, `--c-muted`, `--c-accent`, `--c-on-accent`). The
-  dark theme overrides them under `[data-theme='dark']`.
+  `--c-rule`, `--c-ink`, `--c-muted`, `--c-accent`, `--c-on-accent`). Dark is
+  the `:root` default; the light theme overrides them under
+  `[data-theme='light']`.
 - `tailwind.config.js` maps those tokens to `js-*` color names:
   `js-yellow` (accent), `js-black` (text on accent), `js-void` (page),
   `js-surface` (cards), `js-ink` (text), `js-muted`, and `js-rule` (dividers).
