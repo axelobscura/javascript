@@ -75,7 +75,7 @@ export default function Contacto() {
             Conecta · JS México
           </p>
           <h1 className="animate-fade-up delay-1 mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-gradient-js sm:text-6xl">
-            Hablemos del siguiente ship
+            Hablemos de lo que sigue
           </h1>
           <p className="animate-fade-up delay-2 mt-5 max-w-xl text-base font-light leading-relaxed text-js-muted sm:text-lg">
             Noticias, colaboraciones, tips de la comunidad u oportunidades

@@ -3,7 +3,7 @@ import SiteShell from '../components/SiteShell'
 export const metadata = {
   title: 'Artículos — JavaScript México',
   description:
-    'Artículos y guías de JavaScript en español para aprender, crear y dominar el ecosistema.',
+    'Lecturas tempranas sobre JavaScript e inteligencia artificial: ensayos, anuncios y papers fundacionales.',
   icons: {
     icon: '/favicon.png',
   },

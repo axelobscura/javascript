@@ -98,7 +98,7 @@ export default function Proyectos() {
             Colabora
           </p>
           <h2 className="mt-3 max-w-lg font-display text-2xl font-bold tracking-tight text-js-ink sm:text-3xl">
-            ¿Buscas un full-stack senior para el siguiente ship?
+            ¿Buscas un full-stack senior para lo que sigue?
           </h2>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
