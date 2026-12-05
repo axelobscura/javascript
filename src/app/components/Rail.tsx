@@ -70,9 +70,9 @@ export default function Rail({
               href="/"
               onClick={onClose}
               aria-label="JavaScript México — Portada"
-              className="block min-w-0 flex-1 font-display text-[clamp(2.8rem,calc((var(--sidebar-w)-2.5rem)/2.7),6.25rem)] font-black uppercase leading-none tracking-tight"
+              className="rail-logo block w-full font-display font-black uppercase leading-none tracking-tight"
             >
-              JS México
+              JS{'\u00A0'}México
             </Link>
             <button
               ref={closeRef}

@@ -203,6 +203,12 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
+/* ---------- Sidebar logo: always one line, sized to the rail content ---------- */
+.rail-logo {
+  white-space: nowrap;
+  font-size: clamp(2.4rem, calc((var(--sidebar-w) - 2.5rem) / 3.75), 4.5rem);
+}
+
 /* ---------- Vertical tape (between the sidebar and the page) ---------- */
 /* Use physical top/bottom: inside vertical-rl, `inset-block` maps to left/right
  * and would size the strip to its text instead of the viewport. */
