@@ -71,7 +71,8 @@ export default function Rail({
               aria-label="JavaScript México — Casa"
               className="rail-logo block w-full font-display font-black uppercase leading-none tracking-tight"
             >
-              JS{'\u00A0'}México
+              JS{'\u00A0'}
+              <span className="rail-logo-mx">México</span>
             </Link>
             <button
               ref={closeRef}
