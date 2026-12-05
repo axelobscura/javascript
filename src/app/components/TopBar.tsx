@@ -21,7 +21,7 @@ export default function TopBar({
   onSearch: () => void
 }) {
   return (
-    <header className="sticky top-0 z-40 flex h-[var(--topbar-h)] items-stretch bg-[#0d0d0d] text-[#f3f3ee]">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-[var(--topbar-h)] items-stretch bg-[#0d0d0d] text-[#f3f3ee] lg:left-[calc(var(--sidebar-w)+var(--vtape-w))]">
       <button
         type="button"
         onClick={onMenu}

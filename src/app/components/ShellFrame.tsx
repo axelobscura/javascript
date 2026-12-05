@@ -63,7 +63,7 @@ export default function ShellFrame({
         counts={counts}
       />
       <VerticalTape />
-      <div className="flex min-h-screen flex-col lg:pl-[calc(var(--sidebar-w)+var(--vtape-w))]">
+      <div className="flex min-h-screen flex-col pt-[var(--topbar-h)] lg:pl-[calc(var(--sidebar-w)+var(--vtape-w))]">
         <TopBar
           ticker={ticker}
           menuOpen={menuOpen}
