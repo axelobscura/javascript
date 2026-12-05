@@ -1,8 +1,8 @@
 const canales = [
   {
     label: 'Email',
-    value: 'axosar@gmail.com',
-    href: 'mailto:axosar@gmail.com',
+    value: 'servicios@javascript.com.mx',
+    href: 'mailto:servicios@javascript.com.mx',
     note: 'Respuesta en 24–48 h',
   },
   {

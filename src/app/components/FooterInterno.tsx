@@ -59,8 +59,8 @@ export default function FooterInterno() {
             </h5>
             <ul className="mt-4 space-y-2 text-sm text-js-muted">
               <li>
-                <a href="mailto:axosar@gmail.com" className={linkClass}>
-                  axosar@gmail.com
+                <a href="mailto:servicios@javascript.com.mx" className={linkClass}>
+                  servicios@javascript.com.mx
                 </a>
               </li>
               <li>Ciudad de México, MX</li>

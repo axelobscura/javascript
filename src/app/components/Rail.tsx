@@ -137,7 +137,7 @@ export default function Rail({
             Blog
           </Link>
           <a
-            href="mailto:axosar@gmail.com"
+            href="mailto:servicios@javascript.com.mx"
             className="underline underline-offset-2 hover:no-underline"
           >
             Email

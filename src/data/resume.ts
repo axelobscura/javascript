@@ -39,7 +39,7 @@ const shared = {
   name: 'Axel Laurent Obscura Sarzotti',
   years: '22+',
   location: 'Ciudad de México',
-  email: 'axosar@gmail.com',
+  email: 'servicios@javascript.com.mx',
   phone: '+52 55 3220 6321',
 }
 
