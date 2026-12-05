@@ -168,7 +168,7 @@ input[type='search']::-webkit-search-cancel-button {
 .ticker-run {
   display: inline-flex;
   white-space: nowrap;
-  animation: ticker-scroll 60s linear infinite;
+  animation: ticker-scroll 100s linear infinite;
 }
 .ticker-run:hover {
   animation-play-state: paused;
