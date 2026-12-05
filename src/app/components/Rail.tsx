@@ -9,7 +9,7 @@ import Clock from './Clock'
 export type NavCounts = Partial<Record<string, number>>
 
 const secciones = [
-  { href: '/', label: 'Portada' },
+  { href: '/', label: 'Casa' },
   { href: '/noticias', label: 'Noticias' },
   { href: '/articulos', label: 'Artículos' },
   { href: '/proyectos', label: 'Proyectos' },
@@ -68,7 +68,7 @@ export default function Rail({
             <Link
               href="/"
               onClick={onClose}
-              aria-label="JavaScript México — Portada"
+              aria-label="JavaScript México — Casa"
               className="rail-logo block w-full font-display font-black uppercase leading-none tracking-tight"
             >
               JS{'\u00A0'}México

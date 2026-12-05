@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { proyectos, type Proyecto } from '../../data/proyectos'
+import { proyectos, trendingGallery, type Proyecto } from '../../data/proyectos'
+import TrendTile from './TrendTile'
 
 export default function Proyectos() {
   const [featured, ...rest] = proyectos
@@ -88,6 +89,29 @@ export default function Proyectos() {
                     <ProjectLink project={project} className="mt-6" />
                   </div>
                 </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Trending design gallery */}
+        <section className="border-t border-js-rule py-14">
+          <p className="font-display text-[10px] tracking-[0.35em] text-js-yellow uppercase">
+            Trending · 2025–26
+          </p>
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-bold tracking-tight text-js-ink sm:text-3xl">
+            Galería de diseño web en tendencia
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm font-light leading-relaxed text-js-muted sm:text-base">
+            Sitios vivos que marcan el pulso ahora: brand athletes, mundos
+            WebGL, sistemas tipográficos, bento grids y dark SaaS. Enlaces a
+            las fuentes originales.
+          </p>
+
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {trendingGallery.map((site) => (
+              <li key={site.id}>
+                <TrendTile site={site} />
               </li>
             ))}
           </ul>
