@@ -18,7 +18,7 @@
   --c-on-accent: 13 13 13; /* #0D0D0D */
   --ease: cubic-bezier(0.76, 0, 0.24, 1);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
-  --sidebar-w: 235px;
+  --sidebar-w: 300px;
   --vtape-w: 3.25rem; /* 52px: room for the larger tape text, centered */
   --topbar-h: 3.625rem; /* 58px, matches the reference top bar */
   color-scheme: dark;
